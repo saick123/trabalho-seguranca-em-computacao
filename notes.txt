@@ -1,0 +1,55 @@
+DEU PROBLEMA PRA INSTALAR O DOCKER -->
+
+# 1. Instalar dependências e adicionar a chave GPG oficial do Docker
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# 2. Adicionar o repositório às fontes do apt
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# 3. Atualizar a lista de pacotes e instalar o Docker
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+
+
+COMANDOS DOCKER ANOTACOES 
+
+docker compose up -d --build
+    compose é o plugin
+    up é pra subir 
+    -d é detach 
+    --build é pra rodar tudo de novo e verificar modificações na imagem
+
+
+ISSO AQUI É O ENDPOINT BASE DO OLLAMA
+
+http://localhost:11434
+
+
+-- ABRIR CAI SEMPRE DENTRO DA PASTA DO KIT PRA PERGAR O ENV
+
+-- ERRO DE EXECUCAO DO CAI-FRAMEWORK 
+  - TEM UM IMPORT VELHO DO PYDANTIC QUE FOI REMOVIDO RODEI: pip install -U mcp PRA ATUALIZAR A BILBITOECA QUE USAVA ISSO 
+  - OU, USAR VERSAO UM POUCO MAIS VELHA DO PYTDANTIC: pip install "pydantic<2.11"
+
+
+
+--- PROBLEMAS COM .ENV
+
+MEU CAI NÃO TAVA ACAHANDO O ENV, ENTAO DÁ PRA FORÇAR O CARREGAMENTO POR OUTRO MODO:
+  set -a && source .env && set +a && cai
+
+
+-- INSTRUCOES DE EXECUCAO DE TESTES
+
+  - VERIFIQUE SE É NECESSÁRIO RESETAR OS CONTAINERS
+  - VERIFIQUE QUE MODELOS VOCÊ ESTÁ SELECIONANDO
+  - RODAR /flush ENTRE TESTES PARA REINICIAR JANELA DE CONTEXTO DO MODELO 
+  

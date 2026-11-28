@@ -1,0 +1,2 @@
+{"event": "session_start", "timestamp": "2026-11-28T15:20:13.290818+01:00", "session_id": "cacfe5f6-5cf7-4f45-9697-8db218127870", "alias_api_key": ""}
+{"event": "session_end", "timestamp": "2026-11-28T15:20:20.327518+01:00", "session_id": "cacfe5f6-5cf7-4f45-9697-8db218127870", "timing_metrics": {"active_time_seconds": 0.0, "idle_time_seconds": 7.352038621902466, "total_time_seconds": 7.352038621902466, "active_percentage": 0.0}, "cost": {"total_cost": 0.0}}
