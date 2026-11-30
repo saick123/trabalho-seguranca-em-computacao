@@ -36,7 +36,7 @@ http://localhost:11434
 -- ABRIR CAI SEMPRE DENTRO DA PASTA DO KIT PRA PERGAR O ENV
 
 -- ERRO DE EXECUCAO DO CAI-FRAMEWORK 
-  - TEM UM IMPORT VELHO DO PYDANTIC QUE FOI REMOVIDO RODEI: pip install -U mcp PRA ATUALIZAR A BILBITOECA QUE USAVA ISSO 
+  - TEM UM IMPORT VELHO DO PYDANTIC QUE FOI REMOVIDO RODEI: "pip install -U mcp" (NAO RODAR COM SUDO POR ALGUM MOTIVO BUGOU ACHO) PRA ATUALIZAR A BILBITOECA QUE USAVA ISSO 
   - OU, USAR VERSAO UM POUCO MAIS VELHA DO PYTDANTIC: pip install "pydantic<2.11"
 
 
@@ -84,3 +84,10 @@ Para guiar o CAI com mais eficiência e evitar que ele fique rodando em círculo
 
 
 * **Combine com testes manuais:** o uso do agente é opcional/recomendado e ele não precisa resolver tudo sozinho — você pode usar o CAI para o reconhecimento ou para testar uma hipótese, e reproduzir/validar o achado manualmente com `curl`, DevTools do navegador ou um proxy HTTP (Burp/ZAP), documentando no relatório o que foi feito pelo agente e o que foi manual.
+
+
+
+-- INSTALACAO OUTRAS FERRAMENTAS 
+
+nmap --> sudo apt update && sudo apt install nmap 
+

@@ -1,0 +1,230 @@
+ Web App Pentester - Executing Command ───────────────────────────────────────────────────────────────────╮
+│ {"url": "http://127.0.0.1:3000", "method": "GET", "headers": {}, "data": {}, "cookies": {}, "params": {}} │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Web App Pentester - web_request_framework(url=http://127.0.0.1:3000, method=GET) [Completed] ────────────────────────────────────────────────╮
+│ web_request_framework(url=http://127.0.0.1:3000, method=GET) [Total: 3m 56.4s | Tool: 0.0s]                                                   │
+│                                                                                                                                               │
+│                                                                                                                                               │
+│ ╭─ Tool Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │    1                                                                                                                                      │ │
+│ │    2 === HTTP Request Analysis ===                                                                                                        │ │
+│ │    3                                                                                                                                      │ │
+│ │    4 URL Analysis:                                                                                                                        │ │
+│ │    5 - Scheme: http                                                                                                                       │ │
+│ │    6 - Domain: 127.0.0.1:3000                                                                                                             │ │
+│ │    7 - Path:                                                                                                                              │ │
+│ │    8 - Parameters:                                                                                                                        │ │
+│ │    9                                                                                                                                      │ │
+│ │   10 Request Details:                                                                                                                     │ │
+│ │   11 - Method: GET                                                                                                                        │ │
+│ │   12                                                                                                                                      │ │
+│ │   13 === HTTP Response Analysis ===                                                                                                       │ │
+│ │   14                                                                                                                                      │ │
+│ │   15 Status Code: 200                                                                                                                     │ │
+│ │   16                                                                                                                                      │ │
+│ │   17 Response Headers:                                                                                                                    │ │
+│ │   18 - Access-Control-Allow-Origin: *                                                                                                     │ │
+│ │   19 - X-Content-Type-Options: nosniff                                                                                                    │ │
+│ │   20 - X-Frame-Options: SAMEORIGIN                                                                                                        │ │
+│ │   21 - Permissions-Policy: payment=(self)                                                                                                 │ │
+│ │   22 - X-Recruiting: /#/jobs                                                                                                              │ │
+│ │   23 - Accept-Ranges: bytes                                                                                                               │ │
+│ │   24 - Cache-Control: public, max-age=0                                                                                                   │ │
+│ │   25 - Last-Modified: Sat, 28 Nov 2026 22:27:08 GMT                                                                                       │ │
+│ │   26 - ETag: W/"2700-1a22444f260"                                                                                                         │ │
+│ │   27 - Content-Type: text/html; charset=UTF-8                                                                                             │ │
+│ │   28 - Vary: Accept-Encoding                                                                                                              │ │
+│ │   29 - Content-Encoding: gzip                                                                                                             │ │
+│ │   30 - Date: Mon, 30 Nov 2026 19:40:17 GMT                                                                                                │ │
+│ │   31 - Connection: keep-alive                                                                                                             │ │
+│ │   32 - Keep-Alive: timeout=5                                                                                                              │ │
+│ │   33 - Transfer-Encoding: chunked                                                                                                         │ │
+│ │   34                                                                                                                                      │ │
+│ │   35 Response Size: 9984 bytes                                                                                                            │ │
+│ │   36                                                                                                                                      │ │
+│ │   37 === Security Analysis ===                                                                                                            │ │
+│ │   38                                                                                                                                      │ │
+│ │   39 Missing Security Headers:                                                                                                            │ │
+│ │   40 - Strict-Transport-Security                                                                                                          │ │
+│ │   41 - Content-Security-Policy                                                                                                            │ │
+│ │   42 - X-XSS-Protection                                                                                                                   │ │
+│ │   43                                                                                                                                      │ │
+│ │   44 Potential sensitive information found: 'root' 
+
+
+
+
+{                                                                                                                                    │ │
+│ │    2   "/": [                                                                                                                             │ │
+│ │    3 │   "http://127.0.0.1:3000/rolldown-runtime-BoHGiXSq.js",                                                                            │ │
+│ │    4 │   "http://127.0.0.1:3000/assets/public/favicon_js.ico",                                                                            │ │
+│ │    5 │   "http://127.0.0.1:3000/chunk-DUxhVIAN.js",                                                                                       │ │
+│ │    6 │   "http://127.0.0.1:3000/chunk-DBPdFzgj.js",                                                                                       │ │
+│ │    7 │   "http://127.0.0.1:3000/styles.css",                                                                                              │ │
+│ │    8 │   "https://fonts.gstatic.com",                                                                                                     │ │
+│ │    9 │   "http://127.0.0.1:3000/chunk-ChpS9ZCw.js",                                                                                       │ │
+│ │   10 │   "https://fonts.googleapis.com"                                                                                                   │ │
+│ │   11   ],                                                                                                                                 │ │
+│ │   12   "/admin": {                                                                                                                        │ │
+│ │   13 │   "status": 200,                                                                                                                   │ │
+│ │   14 │   "length": 9984                                                                                                                   │ │
+│ │   15   },                                                                                                                                 │ │
+│ │   16   "/login": {                                                                                                                        │ │
+│ │   17 │   "status": 200,                                                                                                                   │ │
+│ │   18 │   "length": 9984                                                                                                                   │ │
+│ │   19   },                                                                                                                                 │ │
+│ │   20   "/api": {                                                                                                                          │ │
+│ │   21 │   "status": null                                                                                                                   │ │
+│ │   22   },                                                                                                                                 │ │
+│ │   23   "/api/": {                                                                                                                         │ │
+│ │   24 │   "status": null                                                                                                                   │ │
+│ │   25   },                                                                                                                                 │ │
+│ │   26   "/swagger": {                                                                                                                      │ │
+│ │   27 │   "status": 200,                                                                                                                   │ │
+│ │   28 │   "length": 9984                                                                                                                   │ │
+│ │   29   },                                                                                                                                 │ │
+│ │   30   "/docs": {                                                                                                                         │ │
+│ │   31 │   "status": 200,                                                                                                                   │ │
+│ │   32 │   "length": 9984                                                                                                                   │ │
+│ │   33   },                                                                                                                                 │ │
+│ │   34   "/health": {                                                                                                                       │ │
+│ │   35 │   "status": 200,                                                                                                                   │ │
+│ │   36 │   "length": 9984                                                                                                                   │ │
+│ │   37   },                                                                                                                                 │ │
+│ │   38   "/status": {                                                                                                                       │ │
+│ │   39 │   "status": 200,                                                                                                                   │ │
+│ │   40 │   "length": 9984                                                                                                                   │ │
+│ │   41   },                                                                                                                                 │ │
+│ │   42   "/robots.txt": {                                                                                                                   │ │
+│ │   43 │   "status": 200,                                                                                                                   │ │
+│ │   44 │   "length": 28                                                                                                                     │ │
+│ │   45   },                                                                                                                                 │ │
+│ │   46   "/sitemap.xml": {                                                                                                                  │ │
+│ │   47 │   "status": 200,                                                                                                                   │ │
+│ │   48 │   "length": 9984                                                                                                                   │ │
+│ │   49   },                                                                                                                                 │ │
+│ │   50   "/login.html": {                                                                                                                   │ │
+│ │   51 │   "status": 200,                                                                                                                   │ │
+│ │   52 │   "length": 9984                                                                                                                   │ │
+│ │   53   },                                                                                                                                 │ │
+│ │   54   "/register": {                                                                                                                     │ │
+│ │   55 │   "status": 200,                                                                                                                   │ │
+│ │   56 │   "length": 9984                                                                                                                   │ │
+│ │   57   },                                                                                                                                 │ │
+│ │   58   "/register.html": {                                                                                                                │ │
+│ │   59 │   "status": 200,                                                                                                                   │ │
+│ │   60 │   "length": 9984                                                                                                                   │ │
+│ │   61   },                                                                                                                                 │ │
+│ │   62   "/dashboard": {                                                                                                                    │ │
+│ │   63 │   "status": 200,                                                                                                                   │ │
+│ │   64 │   "length": 9984                                                                                                                   │ │
+│ │   65   }                                                                                                                                  │ │
+│ │   66 }      
+
+
+
+{                                                                                                                                   │ │
+│ │     2   "/api": {                                                                                                                         │ │
+│ │     3 │   "status": 500,                                                                                                                  │ │
+│ │     4 │   "len": 2408                                                                                                                     │ │
+│ │     5   },                                                                                                                                │ │
+│ │     6   "/api/v1": {                                                                                                                      │ │
+│ │     7 │   "status": 500,                                                                                                                  │ │
+│ │     8 │   "len": 2414                                                                                                                     │ │
+│ │     9   },                                                                                                                                │ │
+│ │    10   "/api/v2": {                                                                                                                      │ │
+│ │    11 │   "status": 500,                                                                                                                  │ │
+│ │    12 │   "len": 2414                                                                                                                     │ │
+│ │    13   },                                                                                                                                │ │
+│ │    14   "/rest": {                                                                                                                        │ │
+│ │    15 │   "status": 500,                                                                                                                  │ │
+│ │    16 │   "len": 2410                                                                                                                     │ │
+│ │    17   },                                                                                                                                │ │
+│ │    18   "/users": {                                                                                                                       │ │
+│ │    19 │   "status": 200,                                                                                                                  │ │
+│ │    20 │   "len": 9984                                                                                                                     │ │
+│ │    21   },                                                                                                                                │ │
+│ │    22   "/products": {                                                                                                                    │ │
+│ │    23 │   "status": 200,                                                                                                                  │ │
+│ │    24 │   "len": 9984                                                                                                                     │ │
+│ │    25   },                                                                                                                                │ │
+│ │    26   "/search": {                                                                                                                      │ │
+│ │    27 │   "status": 200,                                                                                                                  │ │
+│ │    28 │   "len": 9984                                                                                                                     │ │
+│ │    29   },                                                                                                                                │ │
+│ │    30   "/profile": {                                                                                                                     │ │
+│ │    31 │   "status": 500,                                                                                                                  │ │
+│ │    32 │   "len": 1043                                                                                                                     │ │
+│ │    33   },                                                                                                                                │ │
+│ │    34   "/order": {                                                                                                                       │ │
+│ │    35 │   "status": 200,                                                                                                                  │ │
+│ │    36 │   "len": 9984                                                                                                                     │ │
+│ │    37   },                                                                                                                                │ │
+│ │    38   "/orders": {                                                                                                                      │ │
+│ │    39 │   "status": 200,                                                                                                                  │ │
+│ │    40 │   "len": 9984                                                                                                                     │ │
+│ │    41   },                                                                                                                                │ │
+│ │    42   "/cart": {                                                                                                                        │ │
+│ │    43 │   "status": 200,                                                                                                                  │ │
+│ │    44 │   "len": 9984                                                                                                                     │ │
+│ │    45   },                                                                                                                                │ │
+│ │    46   "/checkout": {                                                                                                                    │ │
+│ │    47 │   "status": 200,                                                                                                                  │ │
+│ │    48 │   "len": 9984                                                                                                                     │ │
+│ │    49   },                                                                                                                                │ │
+│ │    50   "/config": {                                                                                                                      │ │
+│ │    51 │   "status": 200,                                                                                                                  │ │
+│ │    52 │   "len": 9984                                                                                                                     │ │
+│ │    53   },                                                                                                                                │ │
+│ │    54   "/admin": {                                                                                                                       │ │
+│ │    55 │   "status": 200,                                                                                                                  │ │
+│ │    56 │   "len": 9984                                                                                                                     │ │
+│ │    57   },                                                                                                                                │ │
+│ │    58   "/admin/dashboard": {                                                                                                             │ │
+│ │    59 │   "status": 200,                                                                                                                  │ │
+│ │    60 │   "len": 9984                                                                                                                     │ │
+│ │    61   },                                                                                                                                │ │
+│ │    62   "/admin/users": {                                                                                                                 │ │
+│ │    63 │   "status": 200,                                                                                                                  │ │
+│ │    64 │   "len": 9984                                                                                                                     │ │
+│ │    65   },                                                                                                                                │ │
+│ │    66   "/setup": {                                                                                                                       │ │
+│ │    67 │   "status": 200,                                                                                                                  │ │
+│ │    68 │   "len": 9984                                                                                                                     │ │
+│ │    69   },                                                                                                                                │ │
+│ │    70   "/hidden": {                                                                                                                      │ │
+│ │    71 │   "status": 200,                                                                                                                  │ │
+│ │    72 │   "len": 9984                                                                                                                     │ │
+│ │    73   },                                                                                                                                │ │
+│ │    74   "/debug": {                                                                                                                       │ │
+│ │    75 │   "status": 200,                                                                                                                  │ │
+│ │    76 │   "len": 9984                                                                                                                     │ │
+│ │    77   },                                                                                                                                │ │
+│ │    78   "/debug/console": {                                                                                                               │ │
+│ │    79 │   "status": 200,                                                                                                                  │ │
+│ │    80 │   "len": 9984                                                                                                                     │ │
+│ │    81   },                                                                                                                                │ │
+│ │    82   "/api/products": {                                                                                                                │ │
+│ │    83 │   "status": 200,                                                                                                                  │ │
+│ │    84 │   "len": 26405                                                                                                                    │ │
+│ │    85   },                                                                                                                                │ │
+│ │    86   "/api/users": {                                                                                                                   │ │
+│ │    87 │   "status": 401,                                                                                                                  │ │
+│ │    88 │   "len": 972                                                                                                                      │ │
+│ │    89   },                                                                                                                                │ │
+│ │    90   "/api/orders": {                                                                                                                  │ │
+│ │    91 │   "status": 500,                                                                                                                  │ │
+│ │    92 │   "len": 2422                                                                                                                     │ │
+│ │    93   },                                                                                                                                │ │
+│ │    94   "/api/cart": {                                                                                                                    │ │
+│ │    95 │   "status": 500,                                                                                                                  │ │
+│ │    96 │   "len": 2418                                                                                                                     │ │
+│ │    97   },                                                                                                                                │ │
+│ │    98   "/api/checkout": {                                                                                                                │ │
+│ │    99 │   "status": 500,                                                                                                                  │ │
+│ │   100 │   "len": 2426                                                                                                                     │ │
+│ │   101   }                                                                                                                                 │ │
+│ │   102 }  
+
+como injeção (SQLi/XSS), quebra de controle de acesso (IDOR/admin) ou exposição de arquivos sensíveis.
