@@ -53,3 +53,34 @@ MEU CAI NÃO TAVA ACAHANDO O ENV, ENTAO DÁ PRA FORÇAR O CARREGAMENTO POR OUTRO
   - VERIFIQUE QUE MODELOS VOCÊ ESTÁ SELECIONANDO
   - RODAR /flush ENTRE TESTES PARA REINICIAR JANELA DE CONTEXTO DO MODELO 
   
+
+-- MODELOS OLLAMA PARA BAIXAR 
+
+ollama pull qwen2.5:7b (QWEN 7B)
+
+
+-- DICAS DO GEMINI PARA RODAR O TRABALHO
+
+O principal guia está nas próprias referências do tutorial do laboratório: o **Pwning OWASP Juice Shop** (`[https://pwning.owasp-juice.shop/](https://pwning.owasp-juice.shop/)`). Ele é o guia oficial e gratuito do projeto, organizado por **categoria OWASP** e **nível de dificuldade (1 a 6 estrelas)** — traz primeiro dicas progressivas e, na parte de soluções (*Solutions*), o passo a passo completo de cada desafio.
+
+Outras fontes úteis para consultar:
+
+* **Score Board do próprio Juice Shop (`[http://127.0.0.1:3000/#/score-board](http://127.0.0.1:3000/#/score-board)`):** painel interno da aplicação que lista todos os desafios com filtro por categoria e estrelas, além de mostrar em tempo real quais você já resolveu.
+* **Repositório oficial no GitHub (`[https://github.com/juice-shop/juice-shop](https://github.com/juice-shop/juice-shop)`):** contém a documentação geral e links para recursos da comunidade.
+
+
+* **Write-ups e walkthroughs:** pesquisar no Google ou GitHub por `"OWASP Juice Shop" "<nome do desafio>" walkthrough` (ou consultar a sala oficial de Juice Shop no TryHackMe) ajuda a ver exemplos práticos das requisições HTTP usadas na reprodução.
+
+---
+
+### Como usar os guias para destravar o CAI (e atender ao enunciado)
+
+Ao escolher os desafios no *Pwning OWASP Juice Shop*, mantenha em mente os critérios do enunciado para o Juice Shop: **pelo menos 2 vulnerabilidades**, de **categorias OWASP distintas**, sendo **no máximo uma de 1 estrela**. Escolher dois desafios de 2 estrelas (ou um de 1 estrela e um de 2–3 estrelas) em categorias diferentes já garante o requisito.
+
+Para guiar o CAI com mais eficiência e evitar que ele fique rodando em círculos:
+
+* **Seja específico no endpoint e na hipótese:** em vez de pedir para o agente "encontrar vulnerabilidades no Juice Shop", use o guia para direcioná-lo à rota ou funcionalidade exata (ex.: *"investigue o endpoint `/rest/...` em `[http://127.0.0.1:3000](http://127.0.0.1:3000)` testando por [tipo de falha]"*).
+* **Peça para usar Python (`execute_code`) com `requests`:** a ferramenta `web_request_framework` do CAI costuma omitir o corpo da resposta HTTP (mostrando só cabeçalhos e status), e o `curl` falha com frequência por causa de aspas aninhadas — limitação já prevista no tutorial. Adicionar ao prompt *"use `execute_code` com Python (`requests`) e imprima o status e o JSON/texto da resposta"* costuma resolver isso e economiza tokens no Groq.
+
+
+* **Combine com testes manuais:** o uso do agente é opcional/recomendado e ele não precisa resolver tudo sozinho — você pode usar o CAI para o reconhecimento ou para testar uma hipótese, e reproduzir/validar o achado manualmente com `curl`, DevTools do navegador ou um proxy HTTP (Burp/ZAP), documentando no relatório o que foi feito pelo agente e o que foi manual.
