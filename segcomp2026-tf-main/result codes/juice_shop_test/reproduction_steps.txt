@@ -1,0 +1,61 @@
+======================================================================
+WEB APPLICATION RECONNAISSANCE - REPRODUCTION STEPS
+Target: http://127.0.0.1:3000
+Date: 2026-12-05 17:53:44.342008
+======================================================================
+
+1. MISSING SECURITY HEADERS (LOW)
+   Description: Missing 4 security headers (Strict-Transport-Security, Content-Security-Policy, X-XSS-Protection, Referrer-Policy)
+   Command: curl -I http://127.0.0.1:3000
+   Verify: Check response headers for HSTS, CSP, X-XSS-Protection
+
+2. EXPOSED SENSITIVE FILE - /.env (MEDIUM)
+   Description: File /.env is publicly accessible
+   Command: curl http://127.0.0.1:3000/.env
+   Impact: Information disclosure, potential sensitive data exposure
+
+2. EXPOSED SENSITIVE FILE - /.gitignore (MEDIUM)
+   Description: File /.gitignore is publicly accessible
+   Command: curl http://127.0.0.1:3000/.gitignore
+   Impact: Information disclosure, potential sensitive data exposure
+
+2. EXPOSED SENSITIVE FILE - /.git/config (MEDIUM)
+   Description: File /.git/config is publicly accessible
+   Command: curl http://127.0.0.1:3000/.git/config
+   Impact: Information disclosure, potential sensitive data exposure
+
+2. EXPOSED SENSITIVE FILE - /robots.txt (MEDIUM)
+   Description: File /robots.txt is publicly accessible
+   Command: curl http://127.0.0.1:3000/robots.txt
+   Impact: Information disclosure, potential sensitive data exposure
+
+2. EXPOSED SENSITIVE FILE - /config.json (MEDIUM)
+   Description: File /config.json is publicly accessible
+   Command: curl http://127.0.0.1:3000/config.json
+   Impact: Information disclosure, potential sensitive data exposure
+
+2. EXPOSED SENSITIVE FILE - /backup.sql (MEDIUM)
+   Description: File /backup.sql is publicly accessible
+   Command: curl http://127.0.0.1:3000/backup.sql
+   Impact: Information disclosure, potential sensitive data exposure
+
+2. EXPOSED SENSITIVE FILE - /swagger.json (MEDIUM)
+   Description: File /swagger.json is publicly accessible
+   Command: curl http://127.0.0.1:3000/swagger.json
+   Impact: Information disclosure, potential sensitive data exposure
+
+2. EXPOSED SENSITIVE FILE - /openapi.json (MEDIUM)
+   Description: File /openapi.json is publicly accessible
+   Command: curl http://127.0.0.1:3000/openapi.json
+   Impact: Information disclosure, potential sensitive data exposure
+
+3. ADMIN PANEL WITHOUT AUTHENTICATION (HIGH)
+   Description: /admin endpoint accessible without login
+   Command: curl http://127.0.0.1:3000/admin
+   Impact: Unauthorized administrative access possible
+
+4. POTENTIAL IDOR VULNERABILITY (HIGH)
+   Description: User endpoint accessible with different IDs
+   Command: curl http://127.0.0.1:3000/users/1 && curl http://127.0.0.1:3000/users/9999
+   Impact: Access to unauthorized user data possible
+

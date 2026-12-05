@@ -4,5 +4,16 @@
 sudo sed -i 's/^#precedence ::ffff:0:0\/96  100/precedence ::ffff:0:0\/96  100/' /etc/gai.conf
 sudo systemctl restart ollama
 
+
+SEA NAO FUNCIONAR: (DESTIVAR IPV6 ---> BAIXAR --> ATIVAR IPV6)
+
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+
+ollama pull qwen3-coder:30b
+
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
+
 RESTART ollama
 sudo systemctl restart ollama

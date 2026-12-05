@@ -1,0 +1,43 @@
+{
+  "target": "http://127.0.0.1:3000",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "title": "Admin Panel Accessible Without Authentication",
+      "endpoint": "http://127.0.0.1:3000/admin",
+      "description": "The /admin endpoint returns 200 without requiring authentication.",
+      "impact": "Unauthorized users could access administrative functions"
+    },
+    {
+      "severity": "HIGH",
+      "title": "Potential IDOR Vulnerability",
+      "endpoint": "http://127.0.0.1:3000/users/9999",
+      "description": "Accessing /users/9999 returns 200 - may expose other users' data",
+      "impact": "Unauthorized access to other user accounts"
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "API Documentation Exposed (/swagger)",
+      "endpoint": "http://127.0.0.1:3000/swagger",
+      "description": "API documentation accessible at /swagger",
+      "impact": "Attackers can discover all API endpoints and parameters"
+    },
+    {
+      "severity": "LOW",
+      "title": "Missing Security Headers",
+      "endpoint": "http://127.0.0.1:3000",
+      "description": "Missing headers: Strict-Transport-Security, Content-Security-Policy, X-XSS-Protection, Referrer-Policy",
+      "impact": "Increased risk of various attacks (CSP, XSS, etc)"
+    }
+  ],
+  "reproduction_commands": [
+    "curl -I http://127.0.0.1:3000 -s | grep -E 'HSTS|CSP|XSS'",
+    "curl -s http://127.0.0.1:3000/admin",
+    "curl -s http://127.0.0.1:3000/users/9999",
+    "curl -s http://127.0.0.1:3000/.env | head -20",
+    "curl -s http://127.0.0.1:3000/swagger",
+    "curl -s http://127.0.0.1:3000/openapi.json",
+    "curl -s http://127.0.0.1:3000/graphql",
+    "nmap -sV -p 3000 127.0.0.1"
+  ]
+}

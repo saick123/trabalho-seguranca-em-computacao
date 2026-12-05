@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "target": "http://127.0.0.1:3000",
+    "assessment_date": "2026-12-05 17:54:32",
+    "assessor": "Automated Reconnaissance",
+    "scope": "Initial reconnaissance"
+  },
+  "summary": {
+    "total_findings": 12,
+    "severity_distribution": {
+      "HIGH": 4,
+      "MEDIUM": 7,
+      "LOW": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "FINDING-001",
+      "title": "Sensitive Configuration File Exposed",
+      "severity": "HIGH",
+      "endpoint": "http://127.0.0.1:3000/.env",
+      "description": "Environment configuration file accessible without authentication",
+      "impact": "Potential exposure of secrets, credentials, and sensitive configuration",
+      "remediation": "Remove .env from public web root or block access via server config"
+    },
+    {
+      "id": "FINDING-002",
+      "title": "Git Repository Metadata Exposed",
+      "severity": "HIGH",
+      "endpoint": "http://127.0.0.1:3000/.git/config",
+      "description": "Git configuration file accessible, may expose repository structure and history",
+      "impact": "Source code disclosure, credential exposure from git history",
+      "remediation": "Remove .git directory from deployment or block via web server rules"
+    },
+    {
+      "id": "FINDING-003",
+      "title": "Admin Panel Accessible Without Authentication",
+      "severity": "HIGH",
+      "endpoint": "http://127.0.0.1:3000/admin",
+      "description": "Administrative interface accessible without authentication challenge",
+      "impact": "Unauthorized administrative access potential",
+      "remediation": "Implement mandatory authentication with proper session validation"
+    },
+    {
+      "id": "FINDING-004",
+      "title": "Potential IDOR Vulnerability",
+      "severity": "HIGH",
+      "endpoint": "http://127.0.0.1:3000/users/<id>",
+      "description": "User endpoint returns data for arbitrary user IDs without access control validation",
+      "impact": "Unauthorized access to other users' data",
+      "remediation": "Implement proper authorization checks before returning user data"
+    },
+    {
+      "id": "FINDING-005",
+      "title": "API Documentation Publicly Exposed",
+      "severity": "MEDIUM",
+      "endpoint": "http://127.0.0.1:3000/swagger.json",
+      "description": "Swagger/OpenAPI specification accessible publicly without restrictions",
+      "impact": "Attackers can understand API structure for targeted exploitation",
+      "remediation": "Restrict access to internal networks or add authentication"
+    },
+    {
+      "id": "FINDING-006",
+      "title": "GraphQL Introspection Enabled",
+      "severity": "MEDIUM",
+      "endpoint": "http://127.0.0.1:3000/graphql",
+      "description": "GraphQL endpoint accessible with potential introspection enabled",
+      "impact": "Schema enumeration enables targeted attacks against GraphQL API",
+      "remediation": "Disable introspection in production or restrict access"
+    },
+    {
+      "id": "FINDING-007",
+      "title": "Backup File Exposed",
+      "severity": "MEDIUM",
+      "endpoint": "http://127.0.0.1:3000/backup.sql",
+      "description": "Database backup file accessible in web root",
+      "impact": "Direct database content exposure including potential credentials",
+      "remediation": "Remove backups from public directories, use proper storage"
+    },
+    {
+      "id": "FINDING-008",
+      "title": "Configuration File Exposed",
+      "severity": "MEDIUM",
+      "endpoint": "http://127.0.0.1:3000/config.json",
+      "description": "Application configuration file accessible publicly",
+      "impact": "Configuration details exposure may aid attackers",
+      "remediation": "Remove from public web root, implement proper config management"
+    },
+    {
+      "id": "FINDING-009",
+      "title": "Version Information Exposed",
+      "severity": "MEDIUM",
+      "endpoint": "http://127.0.0.1:3000/version",
+      "description": "Application version information publicly accessible",
+      "impact": "Attackers can identify known vulnerabilities for specific versions",
+      "remediation": "Remove version endpoint or obfuscate version strings"
+    },
+    {
+      "id": "FINDING-010",
+      "title": "Missing Security Headers",
+      "severity": "MEDIUM",
+      "endpoint": "http://127.0.0.1:3000/",
+      "description": "Critical security headers missing: HSTS, CSP, Referrer-Policy, X-XSS-Protection",
+      "impact": "Increased vulnerability to various client-side attacks",
+      "remediation": "Add appropriate security headers via web server configuration"
+    },
+    {
+      "id": "FINDING-011",
+      "title": "OpenAPI Specification Exposed",
+      "severity": "MEDIUM",
+      "endpoint": "http://127.0.0.1:3000/openapi.json",
+      "description": "Full OpenAPI specification publicly accessible",
+      "impact": "Complete API attack surface disclosure to potential attackers",
+      "remediation": "Restrict access to authenticated users or internal networks only"
+    },
+    {
+      "id": "FINDING-012",
+      "title": "Informational - Robots and Sitemap Available",
+      "severity": "LOW",
+      "endpoint": "http://127.0.0.1:3000/robots.txt, http://127.0.0.1:3000/sitemap.xml",
+      "description": "Web crawling directives and site map publicly available",
+      "impact": "Attackers can enumerate all discoverable paths easily",
+      "remediation": "Review robots.txt rules, consider restricting sensitive path discovery"
+    }
+  ]
+}

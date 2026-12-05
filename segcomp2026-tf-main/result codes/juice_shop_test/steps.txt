@@ -1,0 +1,12 @@
+### Security Header Checks
+curl -I http://127.0.0.1:3000 | grep -iE '(Strict-Transport|Content-Security|X-XSS)'
+
+### Access Sensitive Endpoints
+curl http://127.0.0.1:3000/.env
+curl http://127.0.0.1:3000/.gitignore
+
+### API Discovery
+curl -s http://127.0.0.1:3000/openapi.json | jq .
+
+### Nmap Scan for Port/Service Info
+nmap -p 3000 --script=http-headers 127.0.0.1

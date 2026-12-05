@@ -1,0 +1,122 @@
+[
+  {
+    "severity": "LOW",
+    "type": "Missing Security Header",
+    "endpoint": "http://127.0.0.1:3000",
+    "description": "Missing Strict-Transport-Security: HTTPS enforcement missing"
+  },
+  {
+    "severity": "LOW",
+    "type": "Missing Security Header",
+    "endpoint": "http://127.0.0.1:3000",
+    "description": "Missing Content-Security-Policy: XSS/injection risk via CSP absence"
+  },
+  {
+    "severity": "LOW",
+    "type": "Missing Security Header",
+    "endpoint": "http://127.0.0.1:3000",
+    "description": "Missing X-XSS-Protection: Legacy XSS filter disabled"
+  },
+  {
+    "severity": "LOW",
+    "type": "Missing Security Header",
+    "endpoint": "http://127.0.0.1:3000",
+    "description": "Missing Referrer-Policy: Potential referrer leakage"
+  },
+  {
+    "severity": "MEDIUM",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/.env",
+    "description": "Path /.env accessible (Status: 200)"
+  },
+  {
+    "severity": "MEDIUM",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/.git/config",
+    "description": "Path /.git/config accessible (Status: 200)"
+  },
+  {
+    "severity": "MEDIUM",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/.gitignore",
+    "description": "Path /.gitignore accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/admin",
+    "description": "Path /admin accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/swagger.json",
+    "description": "Path /swagger.json accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/openapi.json",
+    "description": "Path /openapi.json accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/graphql",
+    "description": "Path /graphql accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/robots.txt",
+    "description": "Path /robots.txt accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/sitemap.xml",
+    "description": "Path /sitemap.xml accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/health",
+    "description": "Path /health accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/status",
+    "description": "Path /status accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/version",
+    "description": "Path /version accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/backup.sql",
+    "description": "Path /backup.sql accessible (Status: 200)"
+  },
+  {
+    "severity": "LOW",
+    "type": "Exposed Sensitive Path",
+    "endpoint": "http://127.0.0.1:3000/config.json",
+    "description": "Path /config.json accessible (Status: 200)"
+  },
+  {
+    "severity": "MEDIUM",
+    "type": "API Documentation Exposed",
+    "endpoint": "http://127.0.0.1:3000/swagger",
+    "description": "API docs exposed via /swagger"
+  },
+  {
+    "severity": "MEDIUM",
+    "type": "API Documentation Exposed",
+    "endpoint": "http://127.0.0.1:3000/openapi.json",
+    "description": "API docs exposed via /openapi.json"
+  }
+]
