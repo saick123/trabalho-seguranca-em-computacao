@@ -1,0 +1,1 @@
+{"event": "session_end", "timestamp": "2026-12-05T22:50:15.329432+01:00", "session_id": "0d1294ee-885e-443c-b2aa-bffdbef1eeb9", "timing_metrics": {"active_time_seconds": 366.74367809295654, "idle_time_seconds": 317.7434582710266, "total_time_seconds": 684.4871363639832, "active_percentage": 53.58}, "cost": {"total_cost": 0.0}}
