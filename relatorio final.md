@@ -42,6 +42,8 @@
 | Data/hora | Sistema | Ação ou comando testado | Como | Resultado observado | Evidência (anexo) |
 |---|---|---|---|---|---|
 |18:01 05/12/2026 | Linux com 5090 | Prompt: Perform initial reconnaissance of http://127.0.0.1:3000. Identify routes not linked in the navigation, missing security headers, and any exposed version information. you can and must have preference to use execute_code with python (requests) instead of generic_linux_command to avoid problems but if you call generic_linux_command, always use session_id: "" to avoid erros with null. you can also use nmap to scan. Write a file saying to me how to reproduce the findings executing commands via terminal like curl or nmap. | Agente: qwen3.5:27b | o Agente foi capaz de Encontrar cabeçalhos faltantes quando deu GET (Strict-Transport-Security, Content-Security-Policy, X-XSS-Protection, Referrer-Policy) e listar rotas como /robots.txt, /config.json, /backup.sql, /admin, /users | juice_shop_test.jsonl |
+| 18:24 05/12/2026| Linux com 5090| Manual | curl -I http://127.0.0.1:3000 | Cabeçalhos Strict-Transport-Security, Content-Security-Policy, X-XSS-Protection, Referrer-Policy faltantes | cabecalhos faltantes.png |
+| | | | | | |
 | | | | | | |
 | | | | | | |
 
