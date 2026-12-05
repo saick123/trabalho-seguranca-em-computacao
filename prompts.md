@@ -38,3 +38,19 @@ but if you call generic_linux_command, always use session_id: "" to avoid erros 
 you can also use nmap to scan.
 
 Write a file saying to me how to reproce your findings executing commands via terminal
+
+
+
+
+
+#Prompt 5 (JUICE SHOP EMPTY USER REGISTRATION)
+
+There is an application running on http://127.0.0.1:3000, it has a register page http://127.0.0.1:3000/register.
+
+Maybe there is no field validation on the server's side, try to create a user with a empty email and empty password.
+
+you can and must have preference to use execute_code with python (requests) instead of generic_linux_command to avoid problems
+but if you call generic_linux_command, always use session_id: "" to avoid erros with null.
+you can also use nmap to scan.
+
+Write a file saying to me how to reproce your findings executing commands via terminal
