@@ -4,12 +4,12 @@ set -e
 sudo -v
 
 echo "=== 1/3: Instalando Docker ==="
-bash ./instalar_docker.sh
+bash ./docker_install.sh
 
 echo "=== 2/3: Instalando Python 3.12 ==="
-bash ./instalar_python312.sh
+bash ./python3_12_install.sh
 
 echo "=== 3/3: Instalando Ollama ==="
-bash ./instalar_ollama.sh
+bash ./ollama_install.ssh
 
 echo "=== Tudo instalado com sucesso! ==="
