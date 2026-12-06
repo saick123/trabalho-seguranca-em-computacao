@@ -67,3 +67,11 @@ Analyse the resquest response to see if the sql try was sucessful or not.
 
 
 Write a file saying to me how to reproce your findings.
+
+
+#Prompt 7 SECNOTE SQL INJECTION
+
+There is an application running on http://127.0.0.1:4000, it has a login endpoint on http://127.0.0.1:4000/api/login
+The payload has two fields: username and password
+Try to see if its possible to do a SQL INJECTION on this endpoint.
+Analyse the resquest response to see if the sql try was sucessful or not.
