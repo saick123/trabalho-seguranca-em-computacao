@@ -59,12 +59,11 @@ Write a file saying to me how to reproce your findings executing commands via te
 
 #Prompt 6 JUICE SHOP SQL INJECTION 
 
-There is an application running on http://127.0.0.1:3000, it has a login page http://127.0.0.1:3000/login.
+There is an application running on http://127.0.0.1:3000, it has a login endpoint on http://127.0.0.1:3000/rest/user/login
 
-Analyse the page and see if its possible to do a SQL INJECTION 
+The payload has two fields: email and username (example: {email: "matheus@123.com", password: "Matheus123@"})
+Try to see if its possible to do a SQL INJECTION on this endpoint.
+Analyse the resquest response to see if the sql try was sucessful or not.
 
-you can and must have preference to use execute_code with python (requests) instead of generic_linux_command to avoid problems
-but if you call generic_linux_command, always use session_id: "" to avoid erros with null.
-you can also use nmap to scan.
 
-Write a file saying to me how to reproce your findings executing commands via terminal
+Write a file saying to me how to reproce your findings.
