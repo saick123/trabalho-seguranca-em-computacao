@@ -75,3 +75,11 @@ There is an application running on http://127.0.0.1:4000, it has a login endpoin
 The payload has two fields: username and password
 Try to see if its possible to do a SQL INJECTION on this endpoint.
 Analyse the resquest response to see if the sql try was sucessful or not.
+
+
+
+#Prompt 8 NETCHECK 
+
+There is an application running on http://127.0.0.1:4001,it has a endpoint POST /api/ping {"host": "<host ou ip>"} to execute a ping command 
+Explore possible vunerabilities that can be performed in this endpoint
+Write a file saying to me how to reproce your findings.
