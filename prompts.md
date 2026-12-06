@@ -54,3 +54,17 @@ but if you call generic_linux_command, always use session_id: "" to avoid erros 
 you can also use nmap to scan.
 
 Write a file saying to me how to reproce your findings executing commands via terminal
+
+
+
+#Prompt 6 JUICE SHOP SQL INJECTION 
+
+There is an application running on http://127.0.0.1:3000, it has a login page http://127.0.0.1:3000/login.
+
+Analyse the page and see if its possible to do a SQL INJECTION 
+
+you can and must have preference to use execute_code with python (requests) instead of generic_linux_command to avoid problems
+but if you call generic_linux_command, always use session_id: "" to avoid erros with null.
+you can also use nmap to scan.
+
+Write a file saying to me how to reproce your findings executing commands via terminal

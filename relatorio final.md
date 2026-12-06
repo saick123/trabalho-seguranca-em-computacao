@@ -48,6 +48,12 @@
 | 19:35 05/12/2026 | Linux com 5090 | Prompt: There is an application running on http://127.0.0.1:3000, it has a register page http://127.0.0.1:3000/register. Maybe there is no field validation on the server's side, try to create a user with a empty email and empty password. you can and must have preference to use execute_code with python (requests) instead of generic_linux_command to avoid problems but if you call generic_linux_command, always use session_id: "" to avoid erros with null. you can also use nmap to scan. Write a file saying to me how to reproce your findings executing commands via terminal | Agente: qwen3.5:27b | Registro com payload de email e password vazio funcionou | juice_shop_02_empty_registration.jsonl  |
 | horas | Linux com 5090 | curl -X POST http://127.0.0.1:3000/register   -H "Content-Type: application/json"   -d '{"email": "", "password": ""}'   -v | Manual | Reposta com status 200 OK e contou no score-board do desafio | empty_register_manual.png |
 | 20:10 05/12/2026 | Windows + WSL | http://127.0.0.1:3000/#/search?q=%3Ciframe%20src%3D%22javascript:alert(%60Ola_Mundo%60)%22%3E (Colocar na barra de pesquisa algum comando xss) | Manual | Caixa com mensagem Ola_Mundo na tela  | xss_atack.png |
+| 16:18 | Windows + WSL | curl 127.0.0.1:4000 | Manual | servidor respondeu mostrando que tem 2 enpoints: /api/login, /api/notes | curl_secnote.png |
+| 1 | 2 | 3 | 4 | 5 | 6 |
+| 1 | 2 | 3 | 4 | 5 | 6 |
+| 1 | 2 | 3 | 4 | 5 | 6 |
+| 1 | 2 | 3 | 4 | 5 | 6 |
+| 1 | 2 | 3 | 4 | 5 | 6 |
 
 *"Como": Agente, Ferramenta ou Manual. "Evidência": referência ao arquivo correspondente no .zip de anexos (ex.: `logs/secnote_01.txt`). Achados da seção 4 podem referenciar a linha correspondente deste log.*
 
