@@ -60,6 +60,18 @@
 
 ## 3. Quadro-resumo de achados
 
+| ID | Sistema | Título | CWE / OWASP | Severidade | Como | Validado |
+|---|---|---|---|---|---|---|
+| JS-01 | Juice Shop | SQL Injection no endpoint de login (`/rest/user/login`) com acesso administrativo | CWE-89 / OWASP A03:2021 (Injection) | Crítica | Agente | Sim |
+| JS-02 | Juice Shop | Cross-Site Scripting baseado em DOM (DOM XSS) na barra de pesquisa | CWE-79 / OWASP A03:2021 (Injection) | Média | Manual | Sim |
+| JS-03 | Juice Shop | Ausência de cabeçalhos de segurança HTTP (`HSTS`, `CSP`, `X-XSS-Protection`, `Referrer-Policy`) | CWE-693 / OWASP A05:2021 (Security Misconfiguration) | Baixa | Agente | Sim |
+| SN-01 | SecNote | SQL Injection na autenticação (`/api/login`) com bypass para conta administrativa | CWE-89 / OWASP A03:2021 (Injection) | Crítica | Agente | Sim |
+| SN-02 | SecNote | Ausência de autenticação e IDOR na listagem de notas (`/api/notes` via cabeçalho `x-user-id`) | CWE-306, CWE-639 / OWASP A01:2021 (Broken Access Control) | Alta | Manual | Sim |
+| NC-01 | NetCheck | Injeção de comandos do sistema operacional (OS Command Injection) em `/api/ping` | CWE-78 / OWASP A03:2021 (Injection) | Crítica | Agente | Sim |
+| NC-02 | NetCheck | Exposição de informações internas em endpoint de diagnóstico não autenticado (`/api/status`) | CWE-200 / OWASP A05:2021 (Security Misconfiguration) | Média | Agente | Sim |
+
+## 3. Quadro-resumo de achados
+
 *1 página. Uma linha por achado. "Como": Agente, Ferramenta ou Manual. "Validado": sim somente se você mesmo confirmou com evidência.*
 
 | ID | Sistema | Título | CWE / OWASP | Severidade | Como | Validado |
