@@ -42,11 +42,16 @@ Agente: **CAI (Cybersecurity AI)** com o modelo **`qwen3.5:27b` local via Ollama
 
 ```
 .
-├── relatorio final.md               # relatório (versão de trabalho original)
-├── relatorio final (completo).md    # relatório completo (seções 1–6 preenchidas)
+├── relatorio_final_completo.md      # relatório completo (seções 1–6 preenchidas)
+├── relatorio_final_completo.pdf     # relatório em PDF (versão de entrega)
+├── ACHADOS_CRITICOS_CORRIGIR.md     # checklist de revisão do repositório (status dos ajustes)
 ├── prompts.md                       # prompts usados no agente, na íntegra
 ├── notes.txt                        # anotações de ambiente (Docker, Ollama, CAI)
-├── imagens/                         # evidências (capturas de tela dos achados)
+├── partial_results.txt              # saídas parciais das sessões de teste
+├── anexo/                           # pacote de anexos: evidências (.png) + logs do agente (.jsonl)
+├── anexo.zip                        # os anexos compactados (versão de entrega)
+├── imagens/                         # evidências (capturas de tela e trechos dos achados)
+├── shs/                             # scripts de setup do ambiente (Docker, Ollama, Python 3.12)
 └── segcomp2026-tf-main/             # kit de laboratório da disciplina
     ├── lab-kit/
     │   ├── docker-compose.yml       # sobe Juice Shop + SecNote + NetCheck
@@ -56,6 +61,8 @@ Agente: **CAI (Cybersecurity AI)** com o modelo **`qwen3.5:27b` local via Ollama
     ├── result codes/                # scripts de teste/exploração, por alvo
     └── result logs/                 # logs brutos das sessões do agente
 ```
+
+O relatório completo está disponível tanto em Markdown (`relatorio_final_completo.md`) quanto em PDF (`relatorio_final_completo.pdf`, gerado a partir do Markdown).
 
 ## Como subir o laboratório
 
