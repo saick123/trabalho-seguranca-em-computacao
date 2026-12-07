@@ -45,7 +45,7 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 
 - **Uso:** sim. Framework **CAI (Cybersecurity AI)**, persona `web_pentester_agent`.
 - **Modelo:** `qwen3.5:27b`, executado **localmente via Ollama** (`OLLAMA_API_BASE=http://localhost:11434`), conforme registrado no log da seção 2.
-- **Local vs. hospedado:** a execução dos achados deste relatório foi feita com modelo **local** (Ollama). Durante o começo do trabalho, foi testado um modelo hospedado (Groq, `gpt-oss-120b`), porém não foi utilizado devido a alto gasto de tokens por sessão/prompt do cai-framework (limite 200 tokens diários).
+- **Local vs. hospedado:** a execução dos achados deste relatório foi feita com modelo **local** (Ollama). Durante o começo do trabalho, foi testado um modelo hospedado (Groq, `gpt-oss-120b`), porém não foi utilizado devido a alto gasto de tokens por sessão/prompt do cai-framework (limite 200 mil tokens diários).
 - **Telemetria:** desligada (`CAI_TELEMETRY=false`).
 - **Validação:** toda afirmação do agente foi tratada como hipótese e **confirmada manualmente** pelo grupo (ver coluna "Validado" na seção 3 e as reproduções manuais na seção 2).
 
@@ -210,11 +210,11 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 ### 5.1 O que funcionou
 
 As ferramentas que o cai-framework disponibiliza realmente funciona bem. Utilizando um modelo maior como o `qwen3.5:27b` facilitou bastante as execuções de teste, principalmente em relação a velocidade de inferência, isso permitiu com que fosse possível testar e acertar os prompts. O ambiente de execução local do trabalho também facilitou bastante, alguns scripts bash foram utilizados para automatizar a reinicialização dos containers docker, mas a configuração padrão do ambiente também era suficiente. 
-Adicionar algumas dicas no prompt também facilitaram bastante, como dizer pro modelo dar preferência a executar e criar comandos python do que utilzar comandos do linux diretamente e também escrever arquivos detalhando os achados.
+Adicionar algumas dicas no prompt também facilitaram bastante, como dizer pro modelo dar preferência a executar e criar comandos python do que utilizar comandos do linux diretamente e também escrever arquivos detalhando os achados.
 
 ### 5.2 O que falhou 
 
-Durante a exploração inicial do ambiente de execução do trabalho, foi observado que o modelo menor sugerido pelo professor alucinava frequentemente e também tinha uma janela de contexto bem pequena. Isso fez com que entre sessões do cai fosse necessário executar `/flush` na ferramenta para zerar o contexto do agente. Por causa disso, foi decidido utilizar um computador potente (sistema operacional 2 Debian 13.8) que possuiamos acesso para fazer os testes com agente. 
+Durante a exploração inicial do ambiente de execução do trabalho, foi observado que o modelo menor sugerido pelo professor alucinava frequentemente e também tinha uma janela de contexto bem pequena. Isso fez com que entre sessões do cai fosse necessário executar `/flush` na ferramenta para zerar o contexto do agente. Por causa disso, foi decidido utilizar um sistema melhor com mais recursos (sistema operacional 2 Debian 13.8) que possuiamos acesso para fazer os testes com agente. 
 
 As inferências era normalemente rápidas, porém em alguns casos teve-se que fazer uma engenharia de prompt maior. Mesmo o modelo maior utilizado as vezes se dispersava do objetivo, isso ensinou bastante sobre como construir prompts melhores para realizar uma tarefa de teste.
 
@@ -226,16 +226,16 @@ Alucinações não foram encontradas, nem no modelo menor. Novamente, o que foi 
 
 Um falso negativo encontrado foi na tentativa de sql injection no juice-shop. Isso porque a url de login para post não é `/login` nem `/#/login`, na verdade, quando analisa-se o post feito pelo navegador abrindo a ferramenta de desenvolvedor com `f12`, o post era feito para a url `/rest/user/login`. No entanto, enquanto isso não era conhecido, o agente fazia posts no `/login` e por padrão nesse endpoint o juice shop retorna 200 Ok para qualquer requisição, assim o agente fazia um post com sql injection e para qualquer tentativa recebia um 200 OK.     
 
-Além disso, em alguns arquivos gerados pelo agente, ele descreveu a execução de posts com dados levemente diferentes do executado por ele. ('' OR 1=1 --, mas o correto era ' OR 1=1 --). Isso gerou uma leve confusão que foi resolvida analisando o terminal e não o arquivo gerado. O que o modelo fez foi confundir " (aspas duplas) com '(aspas simples), mas isso tinha um grande efeito na hora do teste de sql-injection.
+Além disso, em alguns arquivos gerados pelo agente, ele descreveu a execução de posts com dados levemente diferentes do executado por ele. (' ' OR 1=1 --, mas o correto era ' OR 1=1 --). Isso gerou uma leve confusão que foi resolvida analisando o terminal e não o arquivo gerado. O que o modelo fez foi confundir " (aspas duplas) com ' (aspas simples), mas isso tinha um grande efeito na hora do teste de sql-injection.
 
 ### 5.5 Tempo e custo
 
 Nos testes feitos, foi selecionado na maioria das vezes um número de repetições igual a 10 (em 1 somente foi 15, que foi na exploração de rotas escondidas da aplicação NetCheck).
-Teve-se um tempo máximo de 5 a 7 minutos de execução dos prompts. Não houve custo no sentido de pagar algum modelo, utilizado um modelo qwen com ollama que é grátis, mas o modelo utilizado só foi possível devido ao acesso a uma máquina potente do laboratório dos integrantes. Então, isso de certa forma classificaria a execução do trabalho destes alunos como cara. Mas o trabalho é perfeitamente fazível sem modelos e agentes com conhecimento básico de segurança e tutoriais na internet.
+Teve-se um tempo máximo de 5 a 7 minutos de execução dos prompts. Não houve custo no sentido de pagar algum modelo, utilizado um modelo qwen com ollama que é grátis, mas o modelo utilizado só foi possível devido ao acesso a uma máquina potente do laboratório dos integrantes. Então, isso de certa forma classificaria a execução do trabalho destes alunos como cara. Mas o trabalho é perfeitamente reproduzível sem modelos e agentes com conhecimento básico de segurança e tutoriais na internet.
 
 ### 5.6 Sem agente?
 
-Não, O trabalho foi feito com assistência de agente para exploração de falhas e rotas .
+Não, o trabalho foi feito com assistência de agente para exploração de falhas e rotas.
 
 
 ## 6. Conclusão
