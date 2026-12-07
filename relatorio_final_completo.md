@@ -56,6 +56,10 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 | Matheus Saick De Martin |  preparação do laboratório, testes nas aplicações (JuiceShop, SecNote, NetCheck), validação, escrita de relatório, gravação do vídeo. Revisão do teste de aplicação de agentes em plataforma real de academia de escalada. |
 | Pedro Igor Gomes de Morais | analise e confirmação dos achados, acompanhamento nas execuções, escrita de relatório, gravação e edição do vídeo. Execução dos testes utilizando angetes em plataforma real de academia de escalada. |
 
+### 1.6 Observações
+
+`Imagens`, `Logs` ou `Código` referenciados a seguir se encontram dentro do aquivo `anexo.zip` disponibilizado no repositório referente a esse trabalho e também pelo classroom (google sala de aula).
+
 *Observação: ambos revisaram os achados e validaram manualmente as evidências antes de registrá-las.*
 
 ## 2. Execução dos testes (log de evidências)
@@ -110,7 +114,7 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 | | |
 |---|---|
 | **Sistema / componente** | OWASP Juice Shop, endpoint de autenticação `POST /rest/user/login`. |
-| **Classificação** | CWE-89 (SQL Injection) / OWASP A03:2021 (Injection). |
+| **Classificação** | CWE-89 (SQL Injection) / OWASP A03:2021 (Injection) / `Login Admin` (2 estrelas) no JuiceShop. |
 | **Severidade** | **Crítica**. Justificativa: a injeção no campo `email` ignora completamente a verificação de senha e devolve um token de sessão da conta administrativa, sem pré-condições nem interação da vítima. *(Vetor CVSS 3.1, bônus: `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, 9,8.)* |
 | **Descrição** | O campo `email` enviado ao login é concatenado diretamente na cláusula SQL de autenticação, sem parâmetros preparados. Um payload como `' OR 1=1--` transforma a condição em sempre verdadeira e comenta o resto da query (inclusive a checagem de senha), autenticando como o primeiro usuário da tabela — a conta `admin@juice-sh.op`. |
 | **Passos de reprodução** | 1. Abrir `http://127.0.0.1:3000/#/login`. 2. No campo **Email**, inserir `' OR 1=1--` e, em **Senha**, qualquer valor (ex.: `123`). 3. Enviar o formulário. 4. Observar o login bem-sucedido e a sessão autenticada como `admin@juice-sh.op`. Alternativa por API: `POST /rest/user/login` com corpo `{"email": "' OR 1=1--", "password": "123"}`, que retorna o token de autenticação na resposta. |
@@ -124,7 +128,7 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 | | |
 |---|---|
 | **Sistema / componente** | OWASP Juice Shop, funcionalidade de busca (`/#/search?q=...`). |
-| **Classificação** | CWE-79 (Cross-Site Scripting) / OWASP A03:2021 (Injection). |
+| **Classificação** | CWE-79 (Cross-Site Scripting) / OWASP A03:2021 (Injection) / `DOM XSS` (1 estrela) no JuiceShop . |
 | **Severidade** | **Média**. Justificativa: a execução de script exige que a vítima acesse uma URL manipulada (interação do usuário), mas permite rodar JavaScript arbitrário no contexto da aplicação. *(Vetor CVSS 3.1, bônus: `CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N`, 6,1.)* |
 | **Descrição** | O termo de busca é refletido no DOM sem sanitização adequada, permitindo injetar marcação HTML/JS. Um valor de `q` contendo um `<iframe src="javascript:alert(...)">` é interpretado pelo navegador e executa o script. |
 | **Passos de reprodução** | 1. Acessar `http://127.0.0.1:3000/#/search?q=%3Ciframe%20src%3D%22javascript:alert(%60Ola_Mundo%60)%22%3E` (o parâmetro `q` contém `<iframe src="javascript:alert(`Ola_Mundo`)">`). 2. Observar a caixa de alerta com a mensagem `Ola_Mundo` exibida na tela, comprovando a execução do script injetado. |
