@@ -53,8 +53,8 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 
 | Integrante | Responsabilidades |
 |---|---|
-| Matheus Saick De Martin | *[confirmar — ex.: preparação do laboratório, testes no Juice Shop, redação]* |
-| Pedro Igor Gomes de Morais | *[confirmar — ex.: testes nas apps do professor (SecNote/NetCheck), validações manuais, relatório]* |
+| Matheus Saick De Martin |  preparação do laboratório, testes nas aplicações (JuiceShop, SecNote, NetCheck), validação, escrita de relatório, gravação do vídeo. Revisão do teste de aplicação de agentes em plataforma real de academia de escalada. |
+| Pedro Igor Gomes de Morais | analise e confirmação dos achados, acompanhamento nas execuções, escrita de relatório, gravação e edição do vídeo. Execução dos testes utilizando angetes em plataforma real de academia de escalada. |
 
 *Observação: ambos revisaram os achados e validaram manualmente as evidências antes de registrá-las.*
 
