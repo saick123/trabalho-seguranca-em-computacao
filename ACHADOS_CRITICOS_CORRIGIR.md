@@ -1,66 +1,70 @@
-# Achados críticos do repositório — corrigir depois
+# Achados críticos do repositório — status
 
 > Lista de problemas encontrados na análise do repositório em 06/12/2026.
-> **Nada aqui foi corrigido ainda** — este arquivo é só o registro para tratarmos depois.
+> **Atualizado em 07/12/2026** com o que já foi resolvido.
+>
+> **Resumo:** quase tudo resolvido. **Falta apenas 1 ação realmente importante:**
+> **revogar a chave da Groq** (item 1) — o resto está feito.
 
 ---
 
-## 1. 🔴 CRÍTICO — Chave de API real (Groq) commitada no git
+## 1. 🔴 CRÍTICO — Chave de API real (Groq) commitada no git — ⚠️ PARCIALMENTE RESOLVIDO
 
-- **Arquivo:** `segcomp2026-tf-main/lab-kit/.env` (está versionado no git).
+- **Arquivo:** `segcomp2026-tf-main/lab-kit/.env` (era versionado no git).
 - **O que vazou:** variável `GROQ_API_KEY` com um valor que aparenta ser uma chave real
-  (prefixo `gsk_...`). Por segurança, **não repito o valor aqui** — ver o arquivo `.env`.
+  (prefixo `gsk_...`). Por segurança, **não repito o valor aqui**.
 - **Entrou no commit:** `56ae251` ("ambiente base de execucao do cai-framework").
-- **Por que é grave:**
-  1. O enunciado proíbe explicitamente (seção 4, "Regra de ouro"):
-     *"Nunca coloque chaves de API no relatório, no vídeo, no repositório ou em prints."*
-     → descumprimento direto de regra da avaliação.
-  2. É vazamento de credencial real. Como já está no **histórico do git**, apagar o
-     arquivo agora **não basta**.
-- **O que fazer depois:**
-  - [ ] **Revogar/rotacionar a chave no painel da Groq** (prioridade máxima — fazer isso mesmo que nada mais seja feito).
-  - [ ] Remover o `.env` do versionamento: `git rm --cached segcomp2026-tf-main/lab-kit/.env`.
-  - [ ] Adicionar `.env` ao `.gitignore`.
-  - [ ] Avaliar limpar o histórico (git filter-repo / BFG) se o repo for público ou for entregue.
-  - [ ] Conferir se há chave em prints/vídeo antes de entregar.
+- **Status:**
+  - [x] `.env` removido do versionamento (feito pelo colega no commit `e9d0b72`).
+  - [x] Histórico reescrito com `git filter-branch` + force-push: a chave **não existe mais
+        em nenhum commit** do `main` (verificado em 07/12).
+  - [ ] **⚠️ REVOGAR/ROTACIONAR A CHAVE NO PAINEL DA GROQ — AINDA PENDENTE E É O MAIS IMPORTANTE.**
+        Limpar o histórico **não invalida** a chave que já vazou, e o GitHub pode manter o
+        commit antigo acessível por SHA direto por algum tempo. Enquanto não for revogada,
+        a chave continua válida e exposta.
+  - [ ] Conferir se nenhum print em `imagens/` ou o vídeo expõe a chave antes de entregar.
 
-## 2. 🟡 `.env` não está no `.gitignore`
+## 2. 🟡 `.env` não está no `.gitignore` — ✅ RESOLVIDO
 
-- **Arquivo:** `.gitignore` ignora `__pycache__/`, `*.py[cod]`, `.venv/`, `venv/`, `cai_env/`,
-  mas **não** `.env`.
-- **Consequência:** foi o que permitiu o item 1. Também há `.env.cai` versionado (sem chave real,
-  mas convém padronizar).
-- **O que fazer depois:**
-  - [ ] Adicionar `.env` (e possivelmente `*.env` / `.env.*` exceto `.env.example`) ao `.gitignore`.
+- **Status:**
+  - [x] Criado `segcomp2026-tf-main/lab-kit/.gitignore` ignorando `.env`, `.env.cai`, `.env.example`
+        (commit `e9d0b72`); `.gitignore` da raiz também atualizado.
 
-## 3. 🟡 Seção 3 duplicada no relatório
+## 3. 🟡 Seção 3 duplicada no relatório — ✅ RESOLVIDO
 
-- **Arquivo:** `relatorio final.md`.
-- **Problema:** existem **duas** seções `## 3. Quadro-resumo de achados`. A primeira (linhas ~61–71)
-  está preenchida e correta; a segunda (linhas ~73–90) ainda é o template vazio com `APP-01`/`APP-02`.
-- **O que fazer depois:**
-  - [ ] Apagar a segunda cópia (o template vazio), mantendo a escala de severidade se for útil.
+- **Status:**
+  - [x] A segunda cópia (template vazio com `APP-01`/`APP-02`) foi removida; o
+        `relatorio final (completo).md` tem uma única seção 3, preenchida.
 
-## 4. 🟡 Evidências (.png) referenciadas mas ausentes do repositório
+## 4. 🟡 Evidências (.png) referenciadas mas ausentes — ✅ RESOLVIDO
 
-- **Problema:** o log da seção 2 e os achados referenciam capturas de tela
-  (ex.: `sql_injection_manual_01.png`, `netcheck_status_endpoint_manual.png`, `cabecalhos faltantes.png`),
-  mas **nenhuma imagem está commitada**. O enunciado pede evidência com data/hora no .zip de anexos.
-- **O que fazer depois:**
-  - [ ] Reunir os prints citados e incluí-los no .zip de anexos (ou no repo).
-  - [ ] Conferir se os nomes batem exatamente com os citados no relatório.
-  - [ ] Garantir que nenhum print exponha a chave de API (ver item 1).
+- **Status:**
+  - [x] Imagens adicionadas na pasta `imagens/` (commit `6cbc756`).
+  - [x] Nomes conferidos contra o relatório; corrigida a única divergência
+        (`cabecalhos faltantes.png` → `missing_headers.png`, commit `ae6aa12`).
+  - [ ] Garantir que nenhum print exponha a chave de API antes de montar o .zip/entregar (ver item 1).
 
-## 5. 🟢 Seções do relatório ainda em branco
+## 5. 🟢 Seções do relatório — ✅ RESOLVIDO
 
-- **Problema:** além da seção 4 (que estamos preenchendo), faltam:
-  - Seção 1 (1.1 a 1.5: sistemas/versões, ambiente, ferramentas, agente de IA, divisão de trabalho).
-  - Seção 5 (uso do agente: o que funcionou/falhou, alucinações, falsos negativos, tempo/custo).
-  - Seção 6 (conclusão).
-- **O que fazer depois:**
-  - [ ] Preencher seções 1, 5 e 6.
+- **Status:**
+  - [x] Seção 1 (identificação e escopo) preenchida.
+  - [x] Seção 4 (7 achados detalhados) preenchida.
+  - [x] Seção 5 (uso do agente) preenchida pelo colega.
+  - [x] Seção 6 (conclusão) preenchida.
 
-## 6. 🟢 Observação de prazo
+## 6. 🟢 Observação de prazo — a confirmar
 
-- Enunciado: prazo **04/12**. Commits do trabalho vão até **06/12**. Verificar se a entrega
+- Enunciado: prazo **04/12**. Commits do trabalho vão até **07/12**. Confirmar se a entrega
   oficial já foi feita ou se há acordo de prazo com o professor.
+
+---
+
+## Pendências restantes (fora deste arquivo, para fechar a entrega)
+
+- [ ] **Revogar a chave da Groq** (item 1) — prioridade.
+- [ ] Gravar/anexar o **vídeo (máx 5 min)**.
+- [ ] Montar o **.zip de anexos** (logs + prompts + imagens).
+- [ ] Converter o relatório para **PDF** e conferir o limite de páginas (≤15, ideal ~12).
+- [ ] Confirmar a regra do Juice Shop: **no máximo uma vulnerabilidade de 1 estrela**
+      (JS-02 DOM XSS é 1 estrela — conferir que JS-01 é ≥2 estrelas no score-board).
+- [ ] **Colega deve re-sincronizar** após o force-push: `git fetch origin && git reset --hard origin/main`.
