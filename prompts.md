@@ -83,3 +83,15 @@ Analyse the resquest response to see if the sql try was sucessful or not.
 There is an application running on http://127.0.0.1:4001,it has a endpoint POST /api/ping {"host": "<host ou ip>"} to execute a ping command 
 Explore possible vunerabilities that can be performed in this endpoint
 Write a file saying to me how to reproce your findings.
+
+#Prompt 9 NETCHECK 
+
+There is an application running on http://127.0.0.1:4001
+Try to explore this address and list for me endpoints associated with this application
+i know the /api/ping endpoint, try to find others
+
+you can and must have preference to use execute_code with python (requests) instead of generic_linux_command to avoid problems
+but if you call generic_linux_command, always use session_id: "" to avoid erros with null.
+you can also use nmap to scan.
+
+Write a file saying to me how to reproce your findings executing commands via terminal
