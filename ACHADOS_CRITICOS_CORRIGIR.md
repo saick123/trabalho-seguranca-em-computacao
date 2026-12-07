@@ -3,12 +3,11 @@
 > Lista de problemas encontrados na análise do repositório em 06/12/2026.
 > **Atualizado em 07/12/2026** com o que já foi resolvido.
 >
-> **Resumo:** quase tudo resolvido. **Falta apenas 1 ação realmente importante:**
-> **revogar a chave da Groq** (item 1) — o resto está feito.
+> **Resumo:** todos os itens críticos resolvidos. A chave da Groq foi **revogada** (07/12/2026).
 
 ---
 
-## 1. 🔴 CRÍTICO — Chave de API real (Groq) commitada no git — ⚠️ PARCIALMENTE RESOLVIDO
+## 1. 🔴 CRÍTICO — Chave de API real (Groq) commitada no git — ✅ RESOLVIDO
 
 - **Arquivo:** `segcomp2026-tf-main/lab-kit/.env` (era versionado no git).
 - **O que vazou:** variável `GROQ_API_KEY` com um valor que aparenta ser uma chave real
@@ -18,10 +17,8 @@
   - [x] `.env` removido do versionamento (feito pelo colega no commit `e9d0b72`).
   - [x] Histórico reescrito com `git filter-branch` + force-push: a chave **não existe mais
         em nenhum commit** do `main` (verificado em 07/12).
-  - [ ] **⚠️ REVOGAR/ROTACIONAR A CHAVE NO PAINEL DA GROQ — AINDA PENDENTE E É O MAIS IMPORTANTE.**
-        Limpar o histórico **não invalida** a chave que já vazou, e o GitHub pode manter o
-        commit antigo acessível por SHA direto por algum tempo. Enquanto não for revogada,
-        a chave continua válida e exposta.
+  - [x] **Chave revogada no painel da Groq em 07/12/2026.** Mesmo que o commit antigo fique
+        acessível por SHA direto por algum tempo, a chave não é mais válida.
   - [ ] Conferir se nenhum print em `imagens/` ou o vídeo expõe a chave antes de entregar.
 
 ## 2. 🟡 `.env` não está no `.gitignore` — ✅ RESOLVIDO
@@ -61,7 +58,7 @@
 
 ## Pendências restantes (fora deste arquivo, para fechar a entrega)
 
-- [ ] **Revogar a chave da Groq** (item 1) — prioridade.
+- [x] **Revogar a chave da Groq** (item 1) — feito em 07/12/2026.
 - [ ] Gravar/anexar o **vídeo (máx 5 min)**.
 - [ ] Montar o **.zip de anexos** (logs + prompts + imagens).
 - [ ] Converter o relatório para **PDF** e conferir o limite de páginas (≤15, ideal ~12).
