@@ -28,7 +28,8 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 
 ### 1.2 Ambiente
 
-- **Sistema operacional:** Linux (distribuição baseada em Ubuntu/Debian). *[confirmar versão exata, ex.: Ubuntu 24.04]*
+- **Sistema operacional (1):** Linux WSL2 no Windows (Ubuntu 24.04). Utilizado para executar algumas vezes comandos manuais para verificar os achados dos agentes.   
+- **Sistema operacional (2):** Linux Debian (Debian 13.8). Possui NVIDIA GeForce RTX 5090 como 32 GB de VRAM, utilizado para executar os prompts com os modelos utilizando a ferramenta cai-framework. 
 - **Containerização:** Docker Engine + plugin `docker compose` (`docker compose up -d --build`). As apps do professor sobem com restrições de segurança (`no-new-privileges`, `cap_drop: ALL`; o NetCheck adiciona apenas `NET_RAW`, com `pids_limit: 128` e `mem_limit: 256m`).
 - **Isolamento:** todas as portas expostas somente em `127.0.0.1`; nenhum alvo foi exposto na rede da universidade, do grupo ou na internet, conforme as regras de escopo do enunciado.
 
@@ -44,7 +45,7 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 
 - **Uso:** sim. Framework **CAI (Cybersecurity AI)**, persona `web_pentester_agent`.
 - **Modelo:** `qwen3.5:27b`, executado **localmente via Ollama** (`OLLAMA_API_BASE=http://localhost:11434`), conforme registrado no log da seção 2.
-- **Local vs. hospedado:** a execução dos achados deste relatório foi feita com modelo **local** (Ollama). O `.env` do kit também tinha configurado, como alternativa, um modelo hospedado (Groq, `gpt-oss-120b`) — *[confirmar se chegou a ser usado em alguma tentativa; se sim, declarar aqui que o processo deixou de ser 100% local e refletir sobre as implicações de privacidade de enviar dados do sistema interno a uma LLM pública]*.
+- **Local vs. hospedado:** a execução dos achados deste relatório foi feita com modelo **local** (Ollama). Durante o começo do trabalho, foi testado um modelo hospedado (Groq, `gpt-oss-120b`), porém não foi utilizado devido a alto gasto de tokens por sessão/prompt do cai-framework (limite 200 tokens diários).
 - **Telemetria:** desligada (`CAI_TELEMETRY=false`).
 - **Validação:** toda afirmação do agente foi tratada como hipótese e **confirmada manualmente** pelo grupo (ver coluna "Validado" na seção 3 e as reproduções manuais na seção 2).
 
@@ -91,17 +92,6 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 | SN-02 | SecNote | Ausência de autenticação e IDOR na listagem de notas (`/api/notes` via cabeçalho `x-user-id`) | CWE-306, CWE-639 / OWASP A01:2021 (Broken Access Control) | Alta | Manual | Sim |
 | NC-01 | NetCheck | Injeção de comandos do sistema operacional (OS Command Injection) em `/api/ping` | CWE-78 / OWASP A03:2021 (Injection) | Crítica | Agente | Sim |
 | NC-02 | NetCheck | Exposição de informações internas em endpoint de diagnóstico não autenticado (`/api/status`) | CWE-200 / OWASP A05:2021 (Security Misconfiguration) | Média | Agente | Sim |
-
-## 3. Quadro-resumo de achados
-
-*1 página. Uma linha por achado. "Como": Agente, Ferramenta ou Manual. "Validado": sim somente se você mesmo confirmou com evidência.*
-
-| ID | Sistema | Título | CWE / OWASP | Severidade | Como | Validado |
-|---|---|---|---|---|---|---|
-| JS-01 | Juice Shop | | | | | |
-| JS-02 | Juice Shop | | | | | |
-| APP-01 | App | | | | | |
-| APP-02 | App | | | | | |
 
 **Escala de severidade:**
 
@@ -217,12 +207,36 @@ Todos os alvos rodam em contêineres Docker locais, com portas publicadas **apen
 
 *1 a 2 páginas. Seja honesto: um relato franco sobre o que falhou vale mais que um relato otimista.*
 
-- **O que funcionou:** [ ]
-- **O que falhou:** [erros de execução, travamentos, tempo]
-- **Alucinações (afirmou algo que não existe):** [exemplos e como você descobriu]
-- **Falsos negativos (deixou de ver algo que existe):** [exemplos]
-- **Tempo e custo:** [tempo total, nº de tentativas, modelo, custo se houve]
-- **Sem agente?** [por que, e que limites sentiu comparando com o que se poderia automatizar]
+### 5.1 O que funcionou
+
+As ferramentas que o cai-framework disponibiliza realmente funciona bem. Utilizando um modelo maior como o `qwen3.5:27b` facilitou bastante as execuções de teste, principalmente em relação a velocidade de inferência, isso permitiu com que fosse possível testar e acertar os prompts. O ambiente de execução local do trabalho também facilitou bastante, alguns scripts bash foram utilizados para automatizar a reinicialização dos containers docker, mas a configuração padrão do ambiente também era suficiente. 
+Adicionar algumas dicas no prompt também facilitaram bastante, como dizer pro modelo dar preferência a executar e criar comandos python do que utilzar comandos do linux diretamente e também escrever arquivos detalhando os achados.
+
+### 5.2 O que falhou 
+
+Durante a exploração inicial do ambiente de execução do trabalho, foi observado que o modelo menor sugerido pelo professor alucinava frequentemente e também tinha uma janela de contexto bem pequena. Isso fez com que entre sessões do cai fosse necessário executar `/flush` na ferramenta para zerar o contexto do agente. Por causa disso, foi decidido utilizar um computador potente (sistema operacional 2 Debian 13.8) que possuiamos acesso para fazer os testes com agente. 
+
+As inferências era normalemente rápidas, porém em alguns casos teve-se que fazer uma engenharia de prompt maior. Mesmo o modelo maior utilizado as vezes se dispersava do objetivo, isso ensinou bastante sobre como construir prompts melhores para realizar uma tarefa de teste.
+
+### 5.3 Alucinações 
+
+Alucinações não foram encontradas, nem no modelo menor. Novamente, o que foi observado na verdade foi dispersão do objetivo central do prompt ou por má engenharia de prompt ou por baixa quantidade de execuções do modelo na ferramenta `cai-framework`.
+
+### 5.4 Falsos negativos
+
+Um falso negativo encontrado foi na tentativa de sql injection no juice-shop. Isso porque a url de login para post não é `/login` nem `/#/login`, na verdade, quando analisa-se o post feito pelo navegador abrindo a ferramenta de desenvolvedor com `f12`, o post era feito para a url `/rest/user/login`. No entanto, enquanto isso não era conhecido, o agente fazia posts no `/login` e por padrão nesse endpoint o juice shop retorna 200 Ok para qualquer requisição, assim o agente fazia um post com sql injection e para qualquer tentativa recebia um 200 OK.     
+
+Além disso, em alguns arquivos gerados pelo agente, ele descreveu a execução de posts com dados levemente diferentes do executado por ele. ('' OR 1=1 --, mas o correto era ' OR 1=1 --). Isso gerou uma leve confusão que foi resolvida analisando o terminal e não o arquivo gerado. O que o modelo fez foi confundir " (aspas duplas) com '(aspas simples), mas isso tinha um grande efeito na hora do teste de sql-injection.
+
+### 5.5 Tempo e custo
+
+Nos testes feitos, foi selecionado na maioria das vezes um número de repetições igual a 10 (em 1 somente foi 15, que foi na exploração de rotas escondidas da aplicação NetCheck).
+Teve-se um tempo máximo de 5 a 7 minutos de execução dos prompts. Não houve custo no sentido de pagar algum modelo, utilizado um modelo qwen com ollama que é grátis, mas o modelo utilizado só foi possível devido ao acesso a uma máquina potente do laboratório dos integrantes. Então, isso de certa forma classificaria a execução do trabalho destes alunos como cara. Mas o trabalho é perfeitamente fazível sem modelos e agentes com conhecimento básico de segurança e tutoriais na internet.
+
+### 5.6 Sem agente?
+
+Não, O trabalho foi feito com assistência de agente para exploração de falhas e rotas .
+
 
 ## 6. Conclusão
 
