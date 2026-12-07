@@ -1,0 +1,16 @@
+import requests
+LOGIN_URL = "http://127.0.0.1:4000/api/login"
+NOTES_URL = "http://127.0.0.1:4000/api/notes"
+
+
+def test_several_ids():
+
+    for id in range(100):
+        headers = {
+            'x-user-id' : f"{id}",    
+        }
+        r = requests.get(NOTES_URL, headers=headers)
+        print("STATUS CODE: ", r.status_code)
+        print(r.json())
+        
+test_several_ids()
