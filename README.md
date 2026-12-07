@@ -4,6 +4,7 @@ Pentest documentado em ambiente de laboratório controlado, disciplina de **Segu
 
 - **Grupo:** 2026130716
 - **Integrantes:** Matheus Saick De Martin, Pedro Igor Gomes de Morais
+- **Vídeo de apresentação:** [Google Drive](https://drive.google.com/file/d/14K6UppKxCxn_TEl9rHprHNmWCDhMEiOs/view?usp=sharing)
 
 ## O que é o trabalho
 
